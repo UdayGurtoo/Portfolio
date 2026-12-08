@@ -68,6 +68,10 @@ const TICKER_MAP = {
   "VARUN BEVERAGE-EQ2/-": "VBL.NS",
   "INE021A01026": "ASIANPAINT.NS",
   "ASIAN PAINTS EQ 1/-": "ASIANPAINT.NS",
+  "INE238A01034": "AXISBANK.NS",
+  "AXIS BANK LTD": "AXISBANK.NS",
+  "INE933S01016": "INDIAMART.NS",
+  "INDIAMART INTERMESH LTD": "INDIAMART.NS",
   "INE066P01011": "INOXWIND.NS",
   "INOX WIND- EQ": "INOXWIND.NS",
   "INE670K01029": "LODHA.NS",
@@ -119,6 +123,8 @@ const GOOGLE_FINANCE_MAP = {
   "TCS.NS": { s: "TCS", e: "NSE" },
   "VBL.NS": { s: "VBL", e: "NSE" },
   "ASIANPAINT.NS": { s: "ASIANPAINT", e: "NSE" },
+  "AXISBANK.NS": { s: "AXISBANK", e: "NSE" },
+  "INDIAMART.NS": { s: "INDIAMART", e: "NSE" },
   "INOXWIND.NS": { s: "INOXWIND", e: "NSE" },
   "LODHA.NS": { s: "LODHA", e: "NSE" },
   "WAAREERTL.NS": { s: "WAAREERTL", e: "NSE" }
@@ -227,8 +233,8 @@ async function fetchGooglePrice(symbol, exchange) {
     });
     if (res.ok) {
       const html = await res.text();
-      // Matches the hero card price on Google Finance
-      const match = html.match(/class="[^"]*zhtAvb[^"]*"[\s\S]*?class="[^"]*N6SYTe[^"]*"[\s\S]*?<span>([^\<]+)<\/span>/i);
+      // Matches the hero card price on Google Finance (handles nested spans)
+      const match = html.match(/class="[^"]*zhtAvb[^"]*"[\s\S]*?class="[^"]*N6SYTe[^"]*"[\s\S]*?(?:<span>)+([^\<]+)<\/span>/i);
       if (match) {
         const val = parseFloat(match[1].replace(/[₹$,]/g, '').trim());
         if (!isNaN(val) && val > 0) return val;
@@ -463,10 +469,9 @@ async function main() {
         p3.map(fmtItem).join(',\n') + '\n];';
 
       appJs = appJs.replace(/const DEFAULT_HOLDINGS = \[[\s\S]*?\];/, newHoldingsBlock);
-      appJs = appJs.replace(/const STORAGE_KEY = "portfolio_screener_holdings_v\d+";/, 'const STORAGE_KEY = "portfolio_screener_holdings_v13";');
 
       fs.writeFileSync(appJsFile, appJs, 'utf8');
-      console.log(`Updated ${appJsFile} with STORAGE_KEY v13.`);
+      console.log(`Updated ${appJsFile} baseline holdings.`);
     }
   }
 }

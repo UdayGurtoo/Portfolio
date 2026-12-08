@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Screener &amp; Live Equity Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
   <script>
     // Prevent theme flicker on page load
     (function() {
@@ -89,8 +89,8 @@
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Realized Profits (Closed)</span>
-        <div class="kpi-value pos" id="kpiRealizedPnl">+₹12,672.28</div>
-        <span class="kpi-sub">5 Closed Trades (P1 &amp; P2)</span>
+        <div class="kpi-value pos" id="kpiRealizedPnl">+₹43,950.36</div>
+        <span class="kpi-sub" id="kpiRealizedSub">7 Closed Trades (P1 &amp; P2)</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Net Overall Return</span>
@@ -152,7 +152,7 @@
           <button class="tab" data-tab="P1">India Primary &bull; 7MALEK (<span id="countP1">0</span>)</button>
           <button class="tab" data-tab="P2">India Secondary &bull; 7UAQA9 (<span id="countP2">0</span>)</button>
           <button class="tab" data-tab="P3">US Equities &bull; INDmoney (<span id="countP3">0</span>)</button>
-          <button class="tab" data-tab="REALIZED">Realized Profits (5)</button>
+          <button class="tab" data-tab="REALIZED">Realized Profits (<span id="countREALIZED">7</span>)</button>
         </div>
       </div>
 
@@ -295,6 +295,6 @@
     <span class="floating-theme-label" id="floatingThemeLabel">Night</span>
   </button>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
