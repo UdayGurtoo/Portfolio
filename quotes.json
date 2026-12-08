@@ -2,39 +2,51 @@
   "quotes": {
     "AMZN": {
       "ticker": "AMZN",
-      "price": 257.37,
-      "change": 2.11,
-      "changePct": 0.83,
+      "price": 259.43,
+      "change": 4.17,
+      "changePct": 1.63,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835267
+      "timestamp": 1796768078282,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 259.43,
+      "lastVerifiedAt": 1796768078841
     },
     "ISRG": {
       "ticker": "ISRG",
-      "price": 420.84,
-      "change": 1.51,
-      "changePct": 0.36,
+      "price": 423.17,
+      "change": 3.84,
+      "changePct": 0.92,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835284
+      "timestamp": 1796768078283,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 423.17,
+      "lastVerifiedAt": 1796768080882
     },
     "NOW": {
       "ticker": "NOW",
-      "price": 86.41,
-      "change": 2.92,
-      "changePct": 3.5,
+      "price": 86.17,
+      "change": 2.68,
+      "changePct": 3.21,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835265
+      "timestamp": 1796768078292,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 86.17,
+      "lastVerifiedAt": 1796768082164
     },
     "GOOG": {
       "ticker": "GOOG",
-      "price": 282.99,
-      "change": -0.99,
-      "changePct": -0.35,
+      "price": 280.06,
+      "change": -3.92,
+      "changePct": -1.38,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835337
+      "timestamp": 1796768078288,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 280.06,
+      "lastVerifiedAt": 1796768080477
     },
     "TATAGOLD.NS": {
       "ticker": "TATAGOLD.NS",
@@ -50,39 +62,51 @@
     },
     "SHOP": {
       "ticker": "SHOP",
-      "price": 148.92,
-      "change": 1.9,
-      "changePct": 1.29,
+      "price": 150.85,
+      "change": 3.83,
+      "changePct": 2.61,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835295
+      "timestamp": 1796768078286,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 150.85,
+      "lastVerifiedAt": 1796768083690
     },
     "BRK-B": {
       "ticker": "BRK-B",
-      "price": 576.57,
-      "change": 0.29,
-      "changePct": 0.05,
+      "price": 577.37,
+      "change": 1.09,
+      "changePct": 0.19,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835263
+      "timestamp": 1796768078288,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 577.37,
+      "lastVerifiedAt": 1796768079669
     },
     "RH": {
       "ticker": "RH",
-      "price": 88.87,
-      "change": -1.52,
-      "changePct": -1.68,
+      "price": 89.25,
+      "change": -1.14,
+      "changePct": -1.26,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835274
+      "timestamp": 1796768078285,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 89.25,
+      "lastVerifiedAt": 1796768083356
     },
     "META": {
       "ticker": "META",
-      "price": 661.4,
-      "change": 10.8,
-      "changePct": 1.66,
+      "price": 660.62,
+      "change": 10.02,
+      "changePct": 1.54,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835277
+      "timestamp": 1796768078287,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 660.62,
+      "lastVerifiedAt": 1796768081416
     },
     "ABSLNN50ET.NS": {
       "ticker": "ABSLNN50ET.NS",
@@ -146,30 +170,39 @@
     },
     "AVGO": {
       "ticker": "AVGO",
-      "price": 308.97,
-      "change": -1.25,
-      "changePct": -0.4,
+      "price": 312.04,
+      "change": 1.82,
+      "changePct": 0.59,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835266
+      "timestamp": 1796768078290,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 312.04,
+      "lastVerifiedAt": 1796768079179
     },
     "MSFT": {
       "ticker": "MSFT",
-      "price": 468.59,
-      "change": 10.02,
-      "changePct": 2.19,
+      "price": 476.88,
+      "change": 18.31,
+      "changePct": 3.99,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835309
+      "timestamp": 1796768078291,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 476.88,
+      "lastVerifiedAt": 1796768081717
     },
     "V": {
       "ticker": "V",
-      "price": 435.4,
-      "change": 1.84,
-      "changePct": 0.42,
+      "price": 437.47,
+      "change": 3.91,
+      "changePct": 0.9,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835303
+      "timestamp": 1796768078402,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 437.47,
+      "lastVerifiedAt": 1796768084355
     },
     "BANKBARODA.NS": {
       "ticker": "BANKBARODA.NS",
@@ -185,12 +218,15 @@
     },
     "NVDA": {
       "ticker": "NVDA",
-      "price": 131.11,
-      "change": 0.24,
-      "changePct": 0.18,
+      "price": 129.86,
+      "change": -1.01,
+      "changePct": -0.77,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835288
+      "timestamp": 1796768078310,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 129.86,
+      "lastVerifiedAt": 1796768082571
     },
     "ROUTE.NS": {
       "ticker": "ROUTE.NS",
@@ -254,30 +290,39 @@
     },
     "ORCL": {
       "ticker": "ORCL",
-      "price": 96.14,
-      "change": 1.34,
-      "changePct": 1.41,
+      "price": 97.18,
+      "change": 2.38,
+      "changePct": 2.51,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835311
+      "timestamp": 1796768078311,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 97.18,
+      "lastVerifiedAt": 1796768082933
     },
     "ETN": {
       "ticker": "ETN",
-      "price": 322.85,
-      "change": -5.36,
-      "changePct": -1.63,
+      "price": 329.02,
+      "change": 0.81,
+      "changePct": 0.25,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835309
+      "timestamp": 1796768078309,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 329.02,
+      "lastVerifiedAt": 1796768080075
     },
     "TSM": {
       "ticker": "TSM",
-      "price": 341.78,
-      "change": 0.98,
-      "changePct": 0.29,
+      "price": 337.64,
+      "change": -3.16,
+      "changePct": -0.93,
       "currency": "USD",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1796742835307
+      "timestamp": 1796768078298,
+      "verifiedGoogleFinance": true,
+      "googleFinancePrice": 337.64,
+      "lastVerifiedAt": 1796768084053
     },
     "AMBUJACEM.NS": {
       "ticker": "AMBUJACEM.NS",
@@ -553,22 +598,22 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1796722239432,
-      "time": "8:43:54 PM"
+      "time": "3:44:38 AM"
     },
     "us": {
-      "isOpen": true,
-      "state": "OPEN",
-      "frozen": false,
-      "isPostClose1Hr": false,
-      "lastEodCheck": 1796722239432,
-      "time": "10:13:54 AM"
+      "isOpen": false,
+      "state": "CLOSED",
+      "frozen": true,
+      "isPostClose1Hr": true,
+      "lastEodCheck": 1796768084356,
+      "time": "5:14:38 PM"
     },
     "mutualFunds": {
       "updateSchedule": "Daily 8:00 AM IST",
       "lastUpdate": null
     }
   },
-  "timestamp": 1796742835337,
+  "timestamp": 1796768084356,
   "tickerCount": 54,
-  "googleFinanceVerifiedCount": 0
+  "googleFinanceVerifiedCount": 15
 }
