@@ -182,9 +182,18 @@ function renderAll(flashMap = {}) {
   if (rCountEl) rCountEl.textContent = REALIZED_TRADES.length;
 
   // Update KPIs
+  const calcRealizedStats = (trades, investedBase) => {
+    const pnl = trades.reduce((s, r) => s + r.pnl, 0);
+    const cost = trades.reduce((s, r) => s + r.buyCost, 0);
+    const roiPct = cost > 0 ? (pnl / cost) * 100 : 0;
+    const ofInvPct = investedBase > 0 ? (pnl / investedBase) * 100 : 0;
+    return { pnl, cost, count: trades.length, roiPct, ofInvPct };
+  };
+
   const totalUnrealized = totalValINR - totalInvINR;
   const totalUnrealizedPct = totalInvINR > 0 ? (totalUnrealized / totalInvINR) * 100 : 0;
-  const totalRealized = REALIZED_TRADES.reduce((s, r) => s + r.pnl, 0);
+  const allRealizedStats = calcRealizedStats(REALIZED_TRADES, totalInvINR);
+  const totalRealized = allRealizedStats.pnl;
   const netProfit = totalUnrealized + totalRealized;
   const netPct = totalInvINR > 0 ? (netProfit / totalInvINR) * 100 : 0;
 
@@ -202,7 +211,11 @@ function renderAll(flashMap = {}) {
     rEl.className = "kpi-value " + (totalRealized >= 0 ? "pos" : "neg");
   }
   const rSubEl = document.getElementById("kpiRealizedSub");
-  if (rSubEl) rSubEl.textContent = `${REALIZED_TRADES.length} Closed Trades (P1 & P2)`;
+  if (rSubEl) {
+    const roiSign = allRealizedStats.roiPct >= 0 ? "+" : "";
+    const invSign = allRealizedStats.ofInvPct >= 0 ? "+" : "";
+    rSubEl.textContent = `${roiSign}${allRealizedStats.roiPct.toFixed(2)}% ROI (${invSign}${allRealizedStats.ofInvPct.toFixed(2)}% of invested) • ${allRealizedStats.count} Trades`;
+  }
 
   const nEl = document.getElementById("kpiNetPnl");
   nEl.textContent = fmtSignedINR(netProfit);
@@ -232,25 +245,28 @@ function renderAll(flashMap = {}) {
     }
   });
 
-  const indRealizedTrades = REALIZED_TRADES.filter(r => r.assetClass !== "Mutual Fund" && r.portfolio !== "P3");
-  const indRealized = indRealizedTrades.reduce((s, r) => s + r.pnl, 0);
-  const indRealizedCount = indRealizedTrades.length;
+  const indStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.assetClass !== "Mutual Fund" && r.portfolio !== "P3"), indInv);
+  const indRealized = indStats.pnl;
+  const indRealizedCount = indStats.count;
+  const indRealizedPct = indStats.roiPct;
   const indUnrealized = indVal - indInv;
   const indUnrealizedPct = indInv > 0 ? (indUnrealized / indInv) * 100 : 0;
   const indNet = indUnrealized + indRealized;
   const indNetPct = indInv > 0 ? (indNet / indInv) * 100 : 0;
 
-  const mfRealizedTrades = REALIZED_TRADES.filter(r => r.assetClass === "Mutual Fund");
-  const mfRealized = mfRealizedTrades.reduce((s, r) => s + r.pnl, 0);
-  const mfRealizedCount = mfRealizedTrades.length;
+  const mfStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.assetClass === "Mutual Fund"), mfInv);
+  const mfRealized = mfStats.pnl;
+  const mfRealizedCount = mfStats.count;
+  const mfRealizedPct = mfStats.roiPct;
   const mfUnrealized = mfVal - mfInv;
   const mfUnrealizedPct = mfInv > 0 ? (mfUnrealized / mfInv) * 100 : 0;
   const mfNet = mfUnrealized + mfRealized;
   const mfNetPct = mfInv > 0 ? (mfNet / mfInv) * 100 : 0;
 
-  const usRealizedTrades = REALIZED_TRADES.filter(r => r.portfolio === "P3");
-  const usRealized = usRealizedTrades.reduce((s, r) => s + r.pnl, 0);
-  const usRealizedCount = usRealizedTrades.length;
+  const usStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.portfolio === "P3"), usInv);
+  const usRealized = usStats.pnl;
+  const usRealizedCount = usStats.count;
+  const usRealizedPct = usStats.roiPct;
   const usUnrealized = usVal - usInv;
   const usUnrealizedPct = usInv > 0 ? (usUnrealized / usInv) * 100 : 0;
   const usNet = usUnrealized + usRealized;
@@ -259,10 +275,10 @@ function renderAll(flashMap = {}) {
 
   // Render Asset Class Breakdown Cards
   renderBreakdownCards({
-    indInv, indVal, indCount, indUnrealized, indUnrealizedPct, indRealized, indRealizedCount, indNet, indNetPct,
-    mfInv, mfVal, mfCount, mfUnrealized, mfUnrealizedPct, mfRealized, mfRealizedCount, mfNet, mfNetPct,
-    usInv, usVal, usCount, usInvUSD, usValUSD, usUnrealized, usUnrealizedPct, usUnrealizedUSD, usRealized, usRealizedCount, usNet, usNetPct,
-    totalInvINR, totalValINR, totalUnrealized, totalUnrealizedPct, totalRealized, totalRealizedCount: REALIZED_TRADES.length, netProfit, netPct
+    indInv, indVal, indCount, indUnrealized, indUnrealizedPct, indRealized, indRealizedCount, indRealizedPct, indNet, indNetPct,
+    mfInv, mfVal, mfCount, mfUnrealized, mfUnrealizedPct, mfRealized, mfRealizedCount, mfRealizedPct, mfNet, mfNetPct,
+    usInv, usVal, usCount, usInvUSD, usValUSD, usUnrealized, usUnrealizedPct, usUnrealizedUSD, usRealized, usRealizedCount, usRealizedPct, usNet, usNetPct,
+    totalInvINR, totalValINR, totalUnrealized, totalUnrealizedPct, totalRealized, totalRealizedCount: allRealizedStats.count, totalRealizedPct: allRealizedStats.roiPct, netProfit, netPct
   });
 
   // Render Donut Chart
@@ -317,6 +333,7 @@ function renderBreakdownCards(m) {
       unPct: `${m.indUnrealizedPct >= 0 ? "+" : ""}${m.indUnrealizedPct.toFixed(2)}%`,
       unPos: m.indUnrealized >= 0,
       realized: `+${fmtINR(m.indRealized)}`,
+      realizedPct: `${m.indRealizedPct >= 0 ? "+" : ""}${m.indRealizedPct.toFixed(2)}%`,
       realizedTrades: `${m.indRealizedCount} ${m.indRealizedCount === 1 ? "Trade" : "Trades"}`,
       net: fmtSignedINR(m.indNet),
       netPct: `${m.indNetPct >= 0 ? "+" : ""}${m.indNetPct.toFixed(2)}%`,
@@ -333,6 +350,7 @@ function renderBreakdownCards(m) {
       unPct: `${m.mfUnrealizedPct >= 0 ? "+" : ""}${m.mfUnrealizedPct.toFixed(2)}%`,
       unPos: m.mfUnrealized >= 0,
       realized: `+${fmtINR(m.mfRealized)}`,
+      realizedPct: `${m.mfRealizedPct >= 0 ? "+" : ""}${m.mfRealizedPct.toFixed(2)}%`,
       realizedTrades: `${m.mfRealizedCount} ${m.mfRealizedCount === 1 ? "Trade" : "Trades"}`,
       net: fmtSignedINR(m.mfNet),
       netPct: `${m.mfNetPct >= 0 ? "+" : ""}${m.mfNetPct.toFixed(2)}%`,
@@ -351,6 +369,7 @@ function renderBreakdownCards(m) {
       unPct: `${m.usUnrealizedPct >= 0 ? "+" : ""}${m.usUnrealizedPct.toFixed(2)}%`,
       unPos: m.usUnrealized >= 0,
       realized: m.usRealized > 0 ? `+${fmtINR(m.usRealized)}` : "₹0.00",
+      realizedPct: `${m.usRealizedPct.toFixed(2)}%`,
       realizedTrades: `${m.usRealizedCount} ${m.usRealizedCount === 1 ? "Trade" : "Trades"}`,
       net: fmtSignedINR(m.usNet),
       netPct: `${m.usNetPct >= 0 ? "+" : ""}${m.usNetPct.toFixed(2)}%`,
@@ -367,6 +386,7 @@ function renderBreakdownCards(m) {
       unPct: `${m.totalUnrealizedPct >= 0 ? "+" : ""}${m.totalUnrealizedPct.toFixed(2)}%`,
       unPos: m.totalUnrealized >= 0,
       realized: `+${fmtINR(m.totalRealized)}`,
+      realizedPct: `${m.totalRealizedPct >= 0 ? "+" : ""}${m.totalRealizedPct.toFixed(2)}%`,
       realizedTrades: `${m.totalRealizedCount} ${m.totalRealizedCount === 1 ? "Trade" : "Trades"}`,
       net: fmtSignedINR(m.netProfit),
       netPct: `${m.netPct >= 0 ? "+" : ""}${m.netPct.toFixed(2)}%`,
@@ -397,7 +417,8 @@ function renderBreakdownCards(m) {
           <span class="breakdown-stat-label">Total Realized P&amp;L</span>
           <span class="breakdown-stat-val pos">
             ${c.realized}
-            <small style="color:var(--muted);font-weight:500">(${c.realizedTrades})</small>
+            <small>(${c.realizedPct})</small>
+            <small style="color:var(--muted);font-weight:500">• ${c.realizedTrades}</small>
           </span>
         </div>
         <div class="breakdown-stat-row">
