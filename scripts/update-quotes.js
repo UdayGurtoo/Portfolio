@@ -77,7 +77,13 @@ const TICKER_MAP = {
   "INE670K01029": "LODHA.NS",
   "LODHA DEVELOP-EQ10/-": "LODHA.NS",
   "INE299N01021": "WAAREERTL.NS",
-  "WAAREE RENEW-EQ2/-": "WAAREERTL.NS"
+  "WAAREE RENEW-EQ2/-": "WAAREERTL.NS",
+  "SM007001": "SM007001",
+  "ICICI PRU NPS SCHEME E - TIER I": "SM007001",
+  "SM007002": "SM007002",
+  "ICICI PRU NPS SCHEME C - TIER I": "SM007002",
+  "SM007003": "SM007003",
+  "ICICI PRU NPS SCHEME G - TIER I": "SM007003"
 };
 
 // Google Finance Verification Map (Symbol & Exchange)
@@ -140,6 +146,13 @@ const MF_ISINS = [
   "INF843K01KK1",
   "INF179K01UT0",
   "INF204K01XF9"
+];
+
+// NPS Tier-I Scheme Codes (ICICI Prudential Pension Fund)
+const NPS_SCHEMES = [
+  "SM007001",
+  "SM007002",
+  "SM007003"
 ];
 
 // Helper: Calculate Market Timing States
@@ -284,6 +297,32 @@ async function fetchAmfiNavs() {
   return mfQuotes;
 }
 
+// Fetch NPS Daily NAVs from PFRDA / npsnav.in
+async function fetchNpsNavs() {
+  const npsQuotes = {};
+  for (const code of NPS_SCHEMES) {
+    try {
+      const res = await fetch(`https://npsnav.in/api/${code}?t=${Date.now()}`, {
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const nav = parseFloat(await res.text());
+      if (!isNaN(nav) && nav > 0) {
+        npsQuotes[code] = {
+          price: Number(nav.toFixed(4)),
+          currency: 'INR',
+          source: 'PFRDA / NPSNAV (Daily NAV)',
+          timestamp: Date.now()
+        };
+        console.log(`[NPS] ${code} NAV: ₹${nav.toFixed(4)}`);
+      }
+    } catch (err) {
+      console.warn(`[NPS] NAV fetch error for ${code}:`, err.message);
+    }
+  }
+  return npsQuotes;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const forceAll = args.includes('--force') || args.includes('-f');
@@ -378,7 +417,7 @@ async function main() {
     console.log(`Google Finance EOD Cross-Check completed for ${gfCheckedCount} tickers.`);
   }
 
-  // 3. Mutual Funds 8:00 AM Next-Day NAV Update
+  // 3. Mutual Funds & NPS Daily NAV Update (8:00 AM IST window or post-close / forced)
   let mfUpdated = false;
   if (timing.isMFWindow || forceMf || forceAll) {
     const amfiNavs = await fetchAmfiNavs();
@@ -390,6 +429,14 @@ async function main() {
         date: new Date().toLocaleDateString("en-IN"),
         count: Object.keys(amfiNavs).length
       };
+    }
+  }
+
+  // Always check NPS NAVs when MF window, post-close, or forced (tracks daily/weekly NAV updates)
+  if (timing.isMFWindow || timing.isIndianPostClose || forceMf || forceAll) {
+    const npsNavs = await fetchNpsNavs();
+    if (Object.keys(npsNavs).length > 0) {
+      Object.assign(quotes, npsNavs);
     }
   }
 
@@ -440,9 +487,9 @@ async function main() {
         const ticker = TICKER_MAP[h.symbol] || TICKER_MAP[h.name] || h.symbol;
         const q = quotes[ticker] || quotes[h.symbol] || quotes[h.name];
         if (q && q.price && q.price > 0) {
-          if (h.type === "Mutual Fund") {
+          if (h.type === "Mutual Fund" || h.type === "NPS") {
             updatedCount++;
-            return Object.assign({}, h, { cmp: Number(q.price.toFixed(2)) });
+            return Object.assign({}, h, { cmp: Number(q.price.toFixed(4)) });
           }
           if (h.avgBuy > 0) {
             const ratio = q.price / h.avgBuy;
@@ -461,7 +508,11 @@ async function main() {
       const p2 = updatedHoldings.filter(h => h.portfolio === 'P2');
       const p3 = updatedHoldings.filter(h => h.portfolio === 'P3');
 
-      const fmtItem = (h) => `  { portfolio: "${h.portfolio}", name: "${h.name}", symbol: "${h.symbol}", type: "${h.type}", qty: ${h.qty}, avgBuy: ${Number(h.avgBuy.toFixed(2))}, cmp: ${Number(h.cmp.toFixed(2))}, date: "${h.date}" }`;
+      const fmtItem = (h) => {
+        const cmpDecimals = (h.type === "Mutual Fund" || h.type === "NPS") ? 4 : 2;
+        const avgDecimals = (h.type === "Mutual Fund" || h.type === "NPS") ? 5 : 2;
+        return `  { portfolio: "${h.portfolio}", name: "${h.name}", symbol: "${h.symbol}", type: "${h.type}", qty: ${h.qty}, avgBuy: ${Number(h.avgBuy.toFixed(avgDecimals))}, cmp: ${Number(h.cmp.toFixed(cmpDecimals))}, date: "${h.date}" }`;
+      };
 
       const newHoldingsBlock = 'const DEFAULT_HOLDINGS = [\n  // Portfolio 1: Indian Primary (Upstox 7MALEK - Urvashi Gurtoo)\n' +
         p1.map(fmtItem).join(',\n') + ',\n\n  // Portfolio 2: Indian Secondary (Upstox 7UAQA9 - Veena Koul)\n' +

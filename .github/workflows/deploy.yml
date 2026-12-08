@@ -10,7 +10,7 @@ on:
     - cron: '*/15 14-20 * * 1-5'
     # 4. US Market 1-Hr Post-Close Final Check & Google Finance Verification (Mon-Fri 17:00 EST / 22:00 UTC)
     - cron: '0 22 * * 1-5'
-    # 5. Mutual Funds Daily 8:00 AM IST NAV Update (Tue-Sat 08:00 IST / 02:30 UTC)
+    # 5. Mutual Funds & NPS Daily 8:00 AM IST NAV Update (Tue-Sat 08:00 IST / 02:30 UTC)
     - cron: '30 2 * * 2-6'
   workflow_dispatch:
 

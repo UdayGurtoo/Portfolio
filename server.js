@@ -97,7 +97,13 @@ const TICKER_MAP = {
   "INE299N01021": "WAAREERTL.NS",
   "WAAREE RENEW-EQ2/-": "WAAREERTL.NS",
   "INF200K01RP8": "INF200K01RP8",
-  "SBI GOLD DP GR": "INF200K01RP8"
+  "SBI GOLD DP GR": "INF200K01RP8",
+  "SM007001": "SM007001",
+  "ICICI PRU NPS SCHEME E - TIER I": "SM007001",
+  "SM007002": "SM007002",
+  "ICICI PRU NPS SCHEME C - TIER I": "SM007002",
+  "SM007003": "SM007003",
+  "ICICI PRU NPS SCHEME G - TIER I": "SM007003"
 };
 
 const GOOGLE_FINANCE_MAP = {
@@ -159,6 +165,12 @@ const MF_ISINS = [
   "INF179K01UT0",
   "INF204K01XF9",
   "INF200K01RP8"
+];
+
+const NPS_SCHEMES = [
+  "SM007001", // ICICI PRU NPS SCHEME E - TIER I POP
+  "SM007002", // ICICI PRU NPS SCHEME C - TIER I POP
+  "SM007003"  // ICICI PRU NPS SCHEME G - TIER I POP
 ];
 
 // Helper: Calculate Market Timing & Status
@@ -320,6 +332,32 @@ async function fetchAmfiNavs() {
   return mfQuotes;
 }
 
+// Fetch NPS Daily NAVs from PFRDA / npsnav.in
+async function fetchNpsNavs() {
+  const npsQuotes = {};
+  await Promise.allSettled(NPS_SCHEMES.map(async (code) => {
+    try {
+      const res = await fetch(`https://npsnav.in/api/${code}?t=${Date.now()}`, {
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      if (res.ok) {
+        const nav = parseFloat(await res.text());
+        if (!isNaN(nav) && nav > 0) {
+          npsQuotes[code] = {
+            price: Number(nav.toFixed(4)),
+            currency: 'INR',
+            source: 'PFRDA / NPSNAV (Daily NAV)',
+            timestamp: Date.now()
+          };
+        }
+      }
+    } catch (err) {
+      console.warn(`[NPS] NAV fetch error for ${code}:`, err.message);
+    }
+  }));
+  return npsQuotes;
+}
+
 const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
   const pathname = parsedUrl.pathname;
@@ -430,6 +468,18 @@ const server = http.createServer(async (req, res) => {
     for (const isin of MF_ISINS) {
       if (staticQuotes[isin]) {
         quotes[isin] = staticQuotes[isin];
+      }
+    }
+
+    // Merge NPS NAVs (live fetch if forced or not cached in static snapshot)
+    const missingNps = force || NPS_SCHEMES.some(c => !staticQuotes[c]);
+    if (missingNps) {
+      const liveNps = await fetchNpsNavs();
+      Object.assign(quotes, liveNps);
+    }
+    for (const code of NPS_SCHEMES) {
+      if (!quotes[code] && staticQuotes[code]) {
+        quotes[code] = staticQuotes[code];
       }
     }
 

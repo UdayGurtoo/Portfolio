@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Screener &amp; Live Equity Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>
     // Prevent theme flicker on page load
     (function() {
@@ -63,9 +63,9 @@
         <span class="market-name">NYSE/NASDAQ (US)</span>
         <span class="market-desc" id="usStatusText">Loading...</span>
       </div>
-      <div class="market-pill" id="mfMarketPill" title="Mutual Fund NAVs update once daily at 8:00 AM IST the next morning via AMFI.">
+      <div class="market-pill" id="mfMarketPill" title="Mutual Fund (AMFI) &amp; NPS (PFRDA) NAVs update once daily at 8:00 AM IST the next morning.">
         <span class="status-indicator mf" id="mfStatusDot"></span>
-        <span class="market-name">Mutual Funds</span>
+        <span class="market-name">Mutual Funds &amp; NPS</span>
         <span class="market-desc" id="mfStatusText">Daily 8:00 AM NAV</span>
       </div>
       <div class="market-pill gf-pill" id="gfVerificationPill" title="EOD closing prices verified against Google Finance for accuracy">
@@ -103,7 +103,7 @@
     <section class="breakdown-section" id="breakdownSection">
       <div class="section-title-row">
         <h2 class="section-title">Asset Class Performance Breakdown</h2>
-        <span class="muted-text">Indian Stocks vs Mutual Funds vs US Equities vs Grand Total</span>
+        <span class="muted-text">Indian Stocks vs Mutual Funds vs NPS vs US Equities vs Grand Total</span>
       </div>
       <div class="breakdown-grid" id="breakdownGrid">
         <!-- Rendered dynamically by app.js -->
@@ -165,6 +165,7 @@
           <option value="Equity">Direct Equity</option>
           <option value="ETF">ETF</option>
           <option value="Mutual Fund">Mutual Fund</option>
+          <option value="NPS">NPS (Tier I)</option>
           <option value="Gold">Gold / Gold ETF</option>
         </select>
         <select id="pnlFilter">
@@ -253,6 +254,7 @@
               <option value="Equity">Direct Equity</option>
               <option value="ETF">ETF</option>
               <option value="Mutual Fund">Mutual Fund</option>
+              <option value="NPS">NPS (Tier I)</option>
               <option value="Gold">Gold / Gold ETF</option>
             </select>
           </div>
@@ -295,6 +297,6 @@
     <span class="floating-theme-label" id="floatingThemeLabel">Night</span>
   </button>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

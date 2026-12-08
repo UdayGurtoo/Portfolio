@@ -1,55 +1,58 @@
-const STORAGE_KEY = "portfolio_screener_holdings_v16";
+const STORAGE_KEY = "portfolio_screener_holdings_v18";
 
 const DEFAULT_HOLDINGS = [
   // Portfolio 1: Indian Primary (Upstox 7MALEK - Urvashi Gurtoo)
-  { portfolio: "P1", name: "TATAGOLD ETF", symbol: "INF277KA1976", type: "Gold", qty: 10675, avgBuy: 12.18, cmp: 12.44, date: "2026-11-23" },
+  { portfolio: "P1", name: "TATAGOLD ETF", symbol: "INF277KA1976", type: "Gold", qty: 10675, avgBuy: 12.18, cmp: 12.47, date: "2026-11-23" },
   { portfolio: "P1", name: "ABSL NIFTY NXT50 ETF", symbol: "INF209KB16D7", type: "ETF", qty: 17, avgBuy: 65.66, cmp: 77.97, date: "2025-01-09" },
-  { portfolio: "P1", name: "ADANI GREEN ENERG-EQ", symbol: "INE364U01010", type: "Equity", qty: 18, avgBuy: 1061, cmp: 1210.7, date: "2025-11-10" },
-  { portfolio: "P1", name: "AMBUJA CEMENTS EQ", symbol: "INE079A01024", type: "Equity", qty: 45, avgBuy: 399, cmp: 371.25, date: "2026-03-23" },
-  { portfolio: "P1", name: "APOLLO HOSPIT-EQ5/-", symbol: "INE437A01024", type: "Equity", qty: 2, avgBuy: 7545, cmp: 9342.5, date: "2025-11-10" },
-  { portfolio: "P1", name: "AXIS BANK LTD", symbol: "INE238A01034", type: "Equity", qty: 38, avgBuy: 1432.05, cmp: 1430.5, date: "2026-12-08" },
-  { portfolio: "P1", name: "AXIS N500IF D-GROW", symbol: "INF846K019W9", type: "Mutual Fund", qty: 9697.87, avgBuy: 9.9, cmp: 10.67, date: "SIP" },
-  { portfolio: "P1", name: "BAJAJ FINANCE-EQ1/-", symbol: "INE296A01032", type: "Equity", qty: 24, avgBuy: 971, cmp: 1087, date: "2026-09-29" },
-  { portfolio: "P1", name: "BANK OF BARODA-EQ", symbol: "INE028A01039", type: "Equity", qty: 6, avgBuy: 247.97, cmp: 292.25, date: "2026-07-16" },
-  { portfolio: "P1", name: "COMPUTER AGE-EQ2/-", symbol: "INE596I01020", type: "Equity", qty: 38, avgBuy: 622, cmp: 721.15, date: "2026-03-23" },
+  { portfolio: "P1", name: "ADANI GREEN ENERG-EQ", symbol: "INE364U01010", type: "Equity", qty: 18, avgBuy: 1061, cmp: 1206.9, date: "2025-11-10" },
+  { portfolio: "P1", name: "AMBUJA CEMENTS EQ", symbol: "INE079A01024", type: "Equity", qty: 45, avgBuy: 399, cmp: 371.6, date: "2026-03-23" },
+  { portfolio: "P1", name: "APOLLO HOSPIT-EQ5/-", symbol: "INE437A01024", type: "Equity", qty: 2, avgBuy: 7545, cmp: 9329, date: "2025-11-10" },
+  { portfolio: "P1", name: "AXIS BANK LTD", symbol: "INE238A01034", type: "Equity", qty: 38, avgBuy: 1432.05, cmp: 1431.5, date: "2026-12-08" },
+  { portfolio: "P1", name: "AXIS N500IF D-GROW", symbol: "INF846K019W9", type: "Mutual Fund", qty: 9697.87, avgBuy: 9.9, cmp: 10.6664, date: "SIP" },
+  { portfolio: "P1", name: "BAJAJ FINANCE-EQ1/-", symbol: "INE296A01032", type: "Equity", qty: 24, avgBuy: 971, cmp: 1089, date: "2026-09-29" },
+  { portfolio: "P1", name: "BANK OF BARODA-EQ", symbol: "INE028A01039", type: "Equity", qty: 6, avgBuy: 247.97, cmp: 292.1, date: "2026-07-16" },
+  { portfolio: "P1", name: "COMPUTER AGE-EQ2/-", symbol: "INE596I01020", type: "Equity", qty: 38, avgBuy: 622, cmp: 721.45, date: "2026-03-23" },
   { portfolio: "P1", name: "DSP N500FQ30 ETF", symbol: "INF740KA1WU9", type: "ETF", qty: 75, avgBuy: 9.21, cmp: 10.24, date: "2026-03-23" },
-  { portfolio: "P1", name: "DSPBLACK ETSF DP GR", symbol: "INF740K01OK1", type: "Mutual Fund", qty: 1369.88, avgBuy: 151.83, cmp: 166.3, date: "SIP" },
-  { portfolio: "P1", name: "HDFC BANK-EQ1/-", symbol: "INE040A01034", type: "Equity", qty: 68, avgBuy: 752.06, cmp: 873.25, date: "2025-02-03" },
-  { portfolio: "P1", name: "HDFC MCF D-GROW", symbol: "INF179KC1BS5", type: "Mutual Fund", qty: 1465.84, avgBuy: 20.47, cmp: 20.44, date: "2024-09-03" },
-  { portfolio: "P1", name: "ICICI NIFTY BANK ETF", symbol: "INF109KC15I8", type: "ETF", qty: 383, avgBuy: 56.37, cmp: 66.05, date: "2025-10-27" },
-  { portfolio: "P1", name: "INDIAMART INTERMESH LTD", symbol: "INE933S01016", type: "Equity", qty: 34, avgBuy: 1545, cmp: 1544.8, date: "2026-12-08" },
-  { portfolio: "P1", name: "INFOSYS LTD-EQ 5/-", symbol: "INE009A01021", type: "Equity", qty: 24, avgBuy: 990, cmp: 1244.5, date: "2026-09-29" },
-  { portfolio: "P1", name: "KOTAK NIF IT ETF", symbol: "INF174KA1GC5", type: "ETF", qty: 980, avgBuy: 38.7, cmp: 36.95, date: "2025-10-10" },
-  { portfolio: "P1", name: "NTPC LTD", symbol: "INE733E01010", type: "Equity", qty: 83, avgBuy: 322.61, cmp: 323, date: "2026-12-08" },
-  { portfolio: "P1", name: "PERSISTENT SYS-EQ5/-", symbol: "INE262H01021", type: "Equity", qty: 5, avgBuy: 5095, cmp: 6405.5, date: "2025-09-08" },
-  { portfolio: "P1", name: "PVR INOX EQUITY", symbol: "INE191H01014", type: "Equity", qty: 36, avgBuy: 999, cmp: 1687.1, date: "2026-01-19" },
-  { portfolio: "P1", name: "QUANT FCF D-GROW", symbol: "INF966L01911", type: "Mutual Fund", qty: 137.7, avgBuy: 116.19, cmp: 121.44, date: "SIP" },
-  { portfolio: "P1", name: "QUANT TAX D-GROW", symbol: "INF966L01986", type: "Mutual Fund", qty: 45.38, avgBuy: 440.7, cmp: 472.61, date: "SIP" },
-  { portfolio: "P1", name: "ROUTE MOBILE-EQTY", symbol: "INE450U01017", type: "Equity", qty: 3, avgBuy: 575.97, cmp: 440.55, date: "2026-07-16" },
-  { portfolio: "P1", name: "SBI NIFTY 50 ETF", symbol: "INF200KA1FS1", type: "ETF", qty: 368, avgBuy: 251, cmp: 280.43, date: "2024-12-19" },
-  { portfolio: "P1", name: "SUZLON ENERG-EQ RS 2", symbol: "INE040H01021", type: "Equity", qty: 1, avgBuy: 51.98, cmp: 34.63, date: "2026-07-16" },
-  { portfolio: "P1", name: "TATA CONSULTANCY-1/-", symbol: "INE467B01029", type: "Equity", qty: 20, avgBuy: 3155.4, cmp: 2677.7, date: "2025-07-21" },
-  { portfolio: "P1", name: "VARUN BEVERAGE-EQ2/-", symbol: "INE200M01039", type: "Equity", qty: 47, avgBuy: 383.5, cmp: 441.25, date: "2026-03-23" },
+  { portfolio: "P1", name: "DSPBLACK ETSF DP GR", symbol: "INF740K01OK1", type: "Mutual Fund", qty: 1369.88, avgBuy: 151.83, cmp: 166.302, date: "SIP" },
+  { portfolio: "P1", name: "HDFC BANK-EQ1/-", symbol: "INE040A01034", type: "Equity", qty: 68, avgBuy: 752.06, cmp: 873.35, date: "2025-02-03" },
+  { portfolio: "P1", name: "HDFC MCF D-GROW", symbol: "INF179KC1BS5", type: "Mutual Fund", qty: 1465.84, avgBuy: 20.47, cmp: 20.436, date: "2024-09-03" },
+  { portfolio: "P1", name: "ICICI NIFTY BANK ETF", symbol: "INF109KC15I8", type: "ETF", qty: 383, avgBuy: 56.37, cmp: 66.1, date: "2025-10-27" },
+  { portfolio: "P1", name: "ICICI PRU NPS SCHEME E - TIER I", symbol: "SM007001", type: "NPS", qty: 1093.6307, avgBuy: 68.6036, cmp: 77.9566, date: "NPS Tier-I" },
+  { portfolio: "P1", name: "ICICI PRU NPS SCHEME C - TIER I", symbol: "SM007002", type: "NPS", qty: 229.0062, avgBuy: 43.6844, cmp: 46.5972, date: "NPS Tier-I" },
+  { portfolio: "P1", name: "ICICI PRU NPS SCHEME G - TIER I", symbol: "SM007003", type: "NPS", qty: 402.1545, avgBuy: 37.31402, cmp: 38.7561, date: "NPS Tier-I" },
+  { portfolio: "P1", name: "INDIAMART INTERMESH LTD", symbol: "INE933S01016", type: "Equity", qty: 34, avgBuy: 1545, cmp: 1542.5, date: "2026-12-08" },
+  { portfolio: "P1", name: "INFOSYS LTD-EQ 5/-", symbol: "INE009A01021", type: "Equity", qty: 24, avgBuy: 990, cmp: 1238.5, date: "2026-09-29" },
+  { portfolio: "P1", name: "KOTAK NIF IT ETF", symbol: "INF174KA1GC5", type: "ETF", qty: 980, avgBuy: 38.7, cmp: 36.89, date: "2025-10-10" },
+  { portfolio: "P1", name: "NTPC LTD", symbol: "INE733E01010", type: "Equity", qty: 83, avgBuy: 322.61, cmp: 322.3, date: "2026-12-08" },
+  { portfolio: "P1", name: "PERSISTENT SYS-EQ5/-", symbol: "INE262H01021", type: "Equity", qty: 5, avgBuy: 5095, cmp: 6393.5, date: "2025-09-08" },
+  { portfolio: "P1", name: "PVR INOX EQUITY", symbol: "INE191H01014", type: "Equity", qty: 36, avgBuy: 999, cmp: 1683.4, date: "2026-01-19" },
+  { portfolio: "P1", name: "QUANT FCF D-GROW", symbol: "INF966L01911", type: "Mutual Fund", qty: 137.7, avgBuy: 116.19, cmp: 121.4363, date: "SIP" },
+  { portfolio: "P1", name: "QUANT TAX D-GROW", symbol: "INF966L01986", type: "Mutual Fund", qty: 45.38, avgBuy: 440.7, cmp: 472.6069, date: "SIP" },
+  { portfolio: "P1", name: "ROUTE MOBILE-EQTY", symbol: "INE450U01017", type: "Equity", qty: 3, avgBuy: 575.97, cmp: 439.85, date: "2026-07-16" },
+  { portfolio: "P1", name: "SBI NIFTY 50 ETF", symbol: "INF200KA1FS1", type: "ETF", qty: 368, avgBuy: 251, cmp: 280.38, date: "2024-12-19" },
+  { portfolio: "P1", name: "SUZLON ENERG-EQ RS 2", symbol: "INE040H01021", type: "Equity", qty: 1, avgBuy: 51.98, cmp: 34.62, date: "2026-07-16" },
+  { portfolio: "P1", name: "TATA CONSULTANCY-1/-", symbol: "INE467B01029", type: "Equity", qty: 20, avgBuy: 3155.4, cmp: 2674, date: "2025-07-21" },
+  { portfolio: "P1", name: "VARUN BEVERAGE-EQ2/-", symbol: "INE200M01039", type: "Equity", qty: 47, avgBuy: 383.5, cmp: 441.75, date: "2026-03-23" },
 
   // Portfolio 2: Indian Secondary (Upstox 7UAQA9 - Veena Koul)
-  { portfolio: "P2", name: "ADANI GREEN ENERG-EQ", symbol: "INE364U01010", type: "Equity", qty: 7, avgBuy: 1020, cmp: 1210.7, date: "2025-10-27" },
-  { portfolio: "P2", name: "ASIAN PAINTS EQ 1/-", symbol: "INE021A01026", type: "Equity", qty: 5, avgBuy: 2348, cmp: 2593, date: "2025-02-03" },
-  { portfolio: "P2", name: "AXIS BANK LTD", symbol: "INE238A01034", type: "Equity", qty: 9, avgBuy: 1431, cmp: 1430.5, date: "2026-12-08" },
-  { portfolio: "P2", name: "EDELW FLEXCF D-GROW", symbol: "INF843K01KK1", type: "Mutual Fund", qty: 2003.45, avgBuy: 43.92, cmp: 47.98, date: "2026-03-10" },
-  { portfolio: "P2", name: "HDFC FCF D-GROWTH", symbol: "INF179K01UT0", type: "Mutual Fund", qty: 36.72, avgBuy: 2042.41, cmp: 2456.38, date: "SIP" },
-  { portfolio: "P2", name: "HDFC MCF D-GROW", symbol: "INF179KC1BS5", type: "Mutual Fund", qty: 2443.07, avgBuy: 20.47, cmp: 20.44, date: "2024-09-03" },
-  { portfolio: "P2", name: "ICICI NIFTY 100 ETF", symbol: "INF109KC16V9", type: "ETF", qty: 2050, avgBuy: 26.3, cmp: 29.93, date: "2025-01-13" },
-  { portfolio: "P2", name: "ICICI NIFTY BANK ETF", symbol: "INF109KC15I8", type: "ETF", qty: 194, avgBuy: 59.35, cmp: 66.05, date: "2025-10-27" },
-  { portfolio: "P2", name: "INFOSYS LTD-EQ 5/-", symbol: "INE009A01021", type: "Equity", qty: 21, avgBuy: 1153.5, cmp: 1244.5, date: "2026-04-24" },
-  { portfolio: "P2", name: "INOX WIND- EQ", symbol: "INE066P01011", type: "Equity", qty: 67, avgBuy: 147, cmp: 51.71, date: "2025-09-08" },
-  { portfolio: "P2", name: "KOTAK NIF IT ETF", symbol: "INF174KA1GC5", type: "ETF", qty: 3571, avgBuy: 38.21, cmp: 36.95, date: "2025-08-18" },
-  { portfolio: "P2", name: "LODHA DEVELOP-EQ10/-", symbol: "INE670K01029", type: "Equity", qty: 13, avgBuy: 1213, cmp: 1204.4, date: "2025-11-10" },
-  { portfolio: "P2", name: "NIP MLCF DP-GP-GROW", symbol: "INF204K01XF9", type: "Mutual Fund", qty: 153.02, avgBuy: 326.74, cmp: 341.66, date: "2024-09-03" },
-  { portfolio: "P2", name: "PERSISTENT SYS-EQ5/-", symbol: "INE262H01021", type: "Equity", qty: 5, avgBuy: 4744.59, cmp: 6405.5, date: "2026-04-24" },
+  { portfolio: "P2", name: "ADANI GREEN ENERG-EQ", symbol: "INE364U01010", type: "Equity", qty: 7, avgBuy: 1020, cmp: 1206.9, date: "2025-10-27" },
+  { portfolio: "P2", name: "ASIAN PAINTS EQ 1/-", symbol: "INE021A01026", type: "Equity", qty: 5, avgBuy: 2348, cmp: 2591, date: "2025-02-03" },
+  { portfolio: "P2", name: "AXIS BANK LTD", symbol: "INE238A01034", type: "Equity", qty: 9, avgBuy: 1431, cmp: 1431.5, date: "2026-12-08" },
+  { portfolio: "P2", name: "EDELW FLEXCF D-GROW", symbol: "INF843K01KK1", type: "Mutual Fund", qty: 2003.45, avgBuy: 43.92, cmp: 47.975, date: "2026-03-10" },
+  { portfolio: "P2", name: "HDFC FCF D-GROWTH", symbol: "INF179K01UT0", type: "Mutual Fund", qty: 36.72, avgBuy: 2042.41, cmp: 2456.377, date: "SIP" },
+  { portfolio: "P2", name: "HDFC MCF D-GROW", symbol: "INF179KC1BS5", type: "Mutual Fund", qty: 2443.07, avgBuy: 20.47, cmp: 20.436, date: "2024-09-03" },
+  { portfolio: "P2", name: "ICICI NIFTY 100 ETF", symbol: "INF109KC16V9", type: "ETF", qty: 2050, avgBuy: 26.3, cmp: 29.98, date: "2025-01-13" },
+  { portfolio: "P2", name: "ICICI NIFTY BANK ETF", symbol: "INF109KC15I8", type: "ETF", qty: 194, avgBuy: 59.35, cmp: 66.1, date: "2025-10-27" },
+  { portfolio: "P2", name: "INFOSYS LTD-EQ 5/-", symbol: "INE009A01021", type: "Equity", qty: 21, avgBuy: 1153.5, cmp: 1238.5, date: "2026-04-24" },
+  { portfolio: "P2", name: "INOX WIND- EQ", symbol: "INE066P01011", type: "Equity", qty: 67, avgBuy: 147, cmp: 51.53, date: "2025-09-08" },
+  { portfolio: "P2", name: "KOTAK NIF IT ETF", symbol: "INF174KA1GC5", type: "ETF", qty: 3571, avgBuy: 38.21, cmp: 36.89, date: "2025-08-18" },
+  { portfolio: "P2", name: "LODHA DEVELOP-EQ10/-", symbol: "INE670K01029", type: "Equity", qty: 13, avgBuy: 1213, cmp: 1202.7, date: "2025-11-10" },
+  { portfolio: "P2", name: "NIP MLCF DP-GP-GROW", symbol: "INF204K01XF9", type: "Mutual Fund", qty: 153.02, avgBuy: 326.74, cmp: 341.6642, date: "2024-09-03" },
+  { portfolio: "P2", name: "PERSISTENT SYS-EQ5/-", symbol: "INE262H01021", type: "Equity", qty: 5, avgBuy: 4744.59, cmp: 6393.5, date: "2026-04-24" },
   { portfolio: "P2", name: "SBI GOLD DP GR", symbol: "INF200K01RP8", type: "Gold", qty: 1338.53, avgBuy: 22.41, cmp: 37.37, date: "2024-06-28" },
-  { portfolio: "P2", name: "SBI NIFTY 50 ETF", symbol: "INF200KA1FS1", type: "ETF", qty: 410, avgBuy: 255.1, cmp: 280.43, date: "2024-11-11" },
-  { portfolio: "P2", name: "TATA CONSULTANCY-1/-", symbol: "INE467B01029", type: "Equity", qty: 13, avgBuy: 3090.5, cmp: 2677.7, date: "2025-07-28" },
-  { portfolio: "P2", name: "WAAREE RENEW-EQ2/-", symbol: "INE299N01021", type: "Equity", qty: 17, avgBuy: 1020, cmp: 729.5, date: "2025-09-08" },
+  { portfolio: "P2", name: "SBI NIFTY 50 ETF", symbol: "INF200KA1FS1", type: "ETF", qty: 410, avgBuy: 255.1, cmp: 280.38, date: "2024-11-11" },
+  { portfolio: "P2", name: "TATA CONSULTANCY-1/-", symbol: "INE467B01029", type: "Equity", qty: 13, avgBuy: 3090.5, cmp: 2674, date: "2025-07-28" },
+  { portfolio: "P2", name: "WAAREE RENEW-EQ2/-", symbol: "INE299N01021", type: "Equity", qty: 17, avgBuy: 1020, cmp: 728.6, date: "2025-09-08" },
 
   // Portfolio 3: US Equities (INDmoney Global 258461814) - Live Real-Time Market Baseline
   { portfolio: "P3", name: "Amazon", symbol: "AMZN", type: "Equity", qty: 4.440345, avgBuy: 244.1, cmp: 255.26, date: "2026-11-23" },
@@ -88,7 +91,7 @@ let simTimer = null;
 function loadHoldings() {
   // Purge any legacy storage keys to prevent cache collisions
   try {
-    ["portfolio_screener_holdings_v1", "portfolio_screener_holdings_v2", "portfolio_screener_holdings_v10", "portfolio_screener_holdings_v11", "portfolio_screener_holdings_v12", "portfolio_screener_holdings_v13", "portfolio_screener_holdings_v14", "portfolio_screener_holdings_v15"].forEach(k => localStorage.removeItem(k));
+    ["portfolio_screener_holdings_v1", "portfolio_screener_holdings_v2", "portfolio_screener_holdings_v10", "portfolio_screener_holdings_v11", "portfolio_screener_holdings_v12", "portfolio_screener_holdings_v13", "portfolio_screener_holdings_v14", "portfolio_screener_holdings_v15", "portfolio_screener_holdings_v16", "portfolio_screener_holdings_v17"].forEach(k => localStorage.removeItem(k));
   } catch (e) {}
 
   try {
@@ -150,7 +153,7 @@ function renderAll(flashMap = {}) {
   let totalValINR = 0;
 
   let p1Val = 0, p2Val = 0, p3ValINR = 0;
-  const assetTotals = { Equity: 0, ETF: 0, "Mutual Fund": 0, Gold: 0 };
+  const assetTotals = { Equity: 0, ETF: 0, "Mutual Fund": 0, NPS: 0, Gold: 0 };
 
   const enriched = holdings.map((h, idx) => {
     const inv = h.qty * h.avgBuy;
@@ -222,9 +225,10 @@ function renderAll(flashMap = {}) {
   nEl.className = "kpi-value " + (netProfit >= 0 ? "pos" : "neg");
   document.getElementById("kpiNetPct").textContent = `${netPct >= 0 ? "+" : ""}${netPct.toFixed(2)}% net return`;
 
-  // Compute Category Breakdown (Indian Stocks vs Mutual Funds vs US Equities vs Grand Total)
+  // Compute Category Breakdown (Indian Stocks vs Mutual Funds vs NPS vs US Equities vs Grand Total)
   let indInv = 0, indVal = 0, indCount = 0;
   let mfInv = 0, mfVal = 0, mfCount = 0;
+  let npsInv = 0, npsVal = 0, npsCount = 0;
   let usInv = 0, usVal = 0, usCount = 0, usInvUSD = 0, usValUSD = 0;
 
   enriched.forEach(h => {
@@ -238,6 +242,10 @@ function renderAll(flashMap = {}) {
       mfInv += h.invINR;
       mfVal += h.valINR;
       mfCount++;
+    } else if (h.type === "NPS") {
+      npsInv += h.invINR;
+      npsVal += h.valINR;
+      npsCount++;
     } else {
       indInv += h.invINR;
       indVal += h.valINR;
@@ -245,7 +253,7 @@ function renderAll(flashMap = {}) {
     }
   });
 
-  const indStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.assetClass !== "Mutual Fund" && r.portfolio !== "P3"), indInv);
+  const indStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.assetClass !== "Mutual Fund" && r.assetClass !== "NPS" && r.portfolio !== "P3"), indInv);
   const indRealized = indStats.pnl;
   const indRealizedCount = indStats.count;
   const indRealizedPct = indStats.roiPct;
@@ -263,6 +271,15 @@ function renderAll(flashMap = {}) {
   const mfNet = mfUnrealized + mfRealized;
   const mfNetPct = mfInv > 0 ? (mfNet / mfInv) * 100 : 0;
 
+  const npsStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.assetClass === "NPS"), npsInv);
+  const npsRealized = npsStats.pnl;
+  const npsRealizedCount = npsStats.count;
+  const npsRealizedPct = npsStats.roiPct;
+  const npsUnrealized = npsVal - npsInv;
+  const npsUnrealizedPct = npsInv > 0 ? (npsUnrealized / npsInv) * 100 : 0;
+  const npsNet = npsUnrealized + npsRealized;
+  const npsNetPct = npsInv > 0 ? (npsNet / npsInv) * 100 : 0;
+
   const usStats = calcRealizedStats(REALIZED_TRADES.filter(r => r.portfolio === "P3"), usInv);
   const usRealized = usStats.pnl;
   const usRealizedCount = usStats.count;
@@ -277,6 +294,7 @@ function renderAll(flashMap = {}) {
   renderBreakdownCards({
     indInv, indVal, indCount, indUnrealized, indUnrealizedPct, indRealized, indRealizedCount, indRealizedPct, indNet, indNetPct,
     mfInv, mfVal, mfCount, mfUnrealized, mfUnrealizedPct, mfRealized, mfRealizedCount, mfRealizedPct, mfNet, mfNetPct,
+    npsInv, npsVal, npsCount, npsUnrealized, npsUnrealizedPct, npsRealized, npsRealizedCount, npsRealizedPct, npsNet, npsNetPct,
     usInv, usVal, usCount, usInvUSD, usValUSD, usUnrealized, usUnrealizedPct, usUnrealizedUSD, usRealized, usRealizedCount, usRealizedPct, usNet, usNetPct,
     totalInvINR, totalValINR, totalUnrealized, totalUnrealizedPct, totalRealized, totalRealizedCount: allRealizedStats.count, totalRealizedPct: allRealizedStats.roiPct, netProfit, netPct
   });
@@ -355,6 +373,23 @@ function renderBreakdownCards(m) {
       net: fmtSignedINR(m.mfNet),
       netPct: `${m.mfNetPct >= 0 ? "+" : ""}${m.mfNetPct.toFixed(2)}%`,
       netPos: m.mfNet >= 0
+    },
+    {
+      cls: "cat-nps",
+      icon: "🏛️",
+      title: "NPS (Tier-I)",
+      tag: `${m.npsCount} Schemes (7MALEK)`,
+      val: fmtINR(m.npsVal),
+      inv: fmtINR(m.npsInv),
+      unPnl: fmtSignedINR(m.npsUnrealized),
+      unPct: `${m.npsUnrealizedPct >= 0 ? "+" : ""}${m.npsUnrealizedPct.toFixed(2)}%`,
+      unPos: m.npsUnrealized >= 0,
+      realized: m.npsRealized > 0 ? `+${fmtINR(m.npsRealized)}` : "₹0.00",
+      realizedPct: `${m.npsRealizedPct.toFixed(2)}%`,
+      realizedTrades: `${m.npsRealizedCount} ${m.npsRealizedCount === 1 ? "Trade" : "Trades"}`,
+      net: fmtSignedINR(m.npsNet),
+      netPct: `${m.npsNetPct >= 0 ? "+" : ""}${m.npsNetPct.toFixed(2)}%`,
+      netPos: m.npsNet >= 0
     },
     {
       cls: "cat-us",
@@ -444,6 +479,7 @@ function renderAllocationChart(totalValINR, portMap, assetMap) {
     : [
         { label: "Direct Equities", val: assetMap["Equity"] || 0, color: palette[0] },
         { label: "Mutual Funds", val: assetMap["Mutual Fund"] || 0, color: palette[1] },
+        { label: "NPS (Tier-I)", val: assetMap["NPS"] || 0, color: palette[4] },
         { label: "ETFs", val: assetMap["ETF"] || 0, color: palette[2] },
         { label: "Gold / Gold ETFs", val: assetMap["Gold"] || 0, color: palette[3] }
       ];
@@ -677,7 +713,13 @@ const TICKER_MAP = {
   "INE670K01029": "LODHA.NS",
   "LODHA DEVELOP-EQ10/-": "LODHA.NS",
   "INE299N01021": "WAAREERTL.NS",
-  "WAAREE RENEW-EQ2/-": "WAAREERTL.NS"
+  "WAAREE RENEW-EQ2/-": "WAAREERTL.NS",
+  "SM007001": "SM007001",
+  "ICICI PRU NPS SCHEME E - TIER I": "SM007001",
+  "SM007002": "SM007002",
+  "ICICI PRU NPS SCHEME C - TIER I": "SM007002",
+  "SM007003": "SM007003",
+  "ICICI PRU NPS SCHEME G - TIER I": "SM007003"
 };
 
 // =========================================================
@@ -924,6 +966,23 @@ async function syncRealTimeQuotes(isManual = false) {
       }
     }
 
+    // 3. Live NPS NAV direct check (npsnav.in supports CORS; fills or refreshes SM007001/002/003)
+    if (!quotes) quotes = {};
+    const npsCodes = ["SM007001", "SM007002", "SM007003"];
+    if (isManual || npsCodes.some(c => !quotes[c])) {
+      await Promise.allSettled(npsCodes.map(async (code) => {
+        try {
+          const r = await fetch(`https://npsnav.in/api/${code}?t=${Date.now()}`);
+          if (r.ok) {
+            const val = parseFloat(await r.text());
+            if (!isNaN(val) && val > 0) {
+              quotes[code] = { price: Number(val.toFixed(4)), currency: "INR", source: "PFRDA / NPSNAV" };
+            }
+          }
+        } catch (e) {}
+      }));
+    }
+
     if (payload) {
       updateMarketStatusBar(payload);
     } else {
@@ -941,12 +1000,13 @@ async function syncRealTimeQuotes(isManual = false) {
         // Market-hours check for update:
         const isUS = h.portfolio === "P3";
         const isMF = h.type === "Mutual Fund";
+        const isNPS = h.type === "NPS";
 
-        // Mutual Funds update once daily at 8:00 AM (never tick or fluctuate intraday)
-        if (isMF) {
+        // Mutual Funds & NPS update once daily via AMFI/PFRDA NAV (never tick intraday)
+        if (isMF || isNPS) {
           if (q && q.price && !isNaN(q.price) && q.price > 0) {
             const oldCmp = h.cmp;
-            const newCmp = Number(q.price.toFixed(2));
+            const newCmp = Number(q.price.toFixed(4));
             if (newCmp !== oldCmp) {
               h.cmp = newCmp;
               flashMap[idx] = newCmp > oldCmp ? "up" : "down";
@@ -1016,19 +1076,19 @@ function tickMarket() {
       targets = holdings.map((h, i) => h.portfolio === "P3" ? i : -1).filter(i => i !== -1);
     }
   } else if (activeTab === "P1") {
-    // Indian Primary: Active only when Indian market is open! (MFs never tick)
+    // Indian Primary: Active only when Indian market is open! (MFs & NPS never tick)
     if (timing.isIndianOpen) {
-      targets = holdings.map((h, i) => h.portfolio === "P1" && h.type !== "Mutual Fund" ? i : -1).filter(i => i !== -1);
+      targets = holdings.map((h, i) => h.portfolio === "P1" && h.type !== "Mutual Fund" && h.type !== "NPS" ? i : -1).filter(i => i !== -1);
     }
   } else if (activeTab === "P2") {
-    // Indian Secondary: Active only when Indian market is open! (MFs never tick)
+    // Indian Secondary: Active only when Indian market is open! (MFs & NPS never tick)
     if (timing.isIndianOpen) {
-      targets = holdings.map((h, i) => h.portfolio === "P2" && h.type !== "Mutual Fund" ? i : -1).filter(i => i !== -1);
+      targets = holdings.map((h, i) => h.portfolio === "P2" && h.type !== "Mutual Fund" && h.type !== "NPS" ? i : -1).filter(i => i !== -1);
     }
   } else {
     // All Holdings: selectively tick stocks of whichever market is currently OPEN!
     targets = holdings.map((h, i) => {
-      if (h.type === "Mutual Fund") return -1; // MFs never tick intraday
+      if (h.type === "Mutual Fund" || h.type === "NPS") return -1; // MFs & NPS never tick intraday
       const isUS = h.portfolio === "P3";
       if (isUS && timing.isUSOpen) return i;
       if (!isUS && timing.isIndianOpen) return i;
