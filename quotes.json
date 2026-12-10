@@ -464,12 +464,12 @@
   },
   "marketStatus": {
     "indian": {
-      "isOpen": true,
-      "state": "OPEN",
-      "frozen": false,
+      "isOpen": false,
+      "state": "CLOSED",
+      "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1796722239432,
-      "time": "10:23:24 AM"
+      "time": "3:37:21 PM"
     },
     "us": {
       "isOpen": false,
@@ -477,14 +477,14 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1796768084356,
-      "time": "11:53:24 PM"
+      "time": "5:07:21 AM"
     },
     "mutualFunds": {
       "updateSchedule": "Daily 8:00 AM IST",
       "lastUpdate": null
     }
   },
-  "timestamp": 1796878404778,
+  "timestamp": 1796897241086,
   "tickerCount": 54,
   "googleFinanceVerifiedCount": 0
 }
