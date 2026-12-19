@@ -469,7 +469,7 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1797504526547,
-      "time": "6:29:09 AM"
+      "time": "1:53:56 PM"
     },
     "us": {
       "isOpen": false,
@@ -477,14 +477,14 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1797632832574,
-      "time": "7:59:09 PM"
+      "time": "3:23:56 AM"
     },
     "mutualFunds": {
       "updateSchedule": "Daily 8:00 AM IST",
       "lastUpdate": null
     }
   },
-  "timestamp": 1797641949036,
+  "timestamp": 1797668636976,
   "tickerCount": 54,
   "googleFinanceVerifiedCount": 0
 }
