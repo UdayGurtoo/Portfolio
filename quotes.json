@@ -370,60 +370,60 @@
       "timestamp": 1797852886029
     },
     "INF846K019W9": {
-      "price": 10.5624,
-      "navDate": "16-Dec-2026",
+      "price": 10.5249,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811597
+      "timestamp": 1797908318026
     },
     "INF740K01OK1": {
-      "price": 165.084,
-      "navDate": "16-Dec-2026",
+      "price": 164.243,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811597
+      "timestamp": 1797908318026
     },
     "INF179KC1BS5": {
-      "price": 20.454,
-      "navDate": "16-Dec-2026",
+      "price": 20.352,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811597
+      "timestamp": 1797908318026
     },
     "INF966L01911": {
-      "price": 118.9495,
-      "navDate": "16-Dec-2026",
+      "price": 118.285,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811597
+      "timestamp": 1797908318026
     },
     "INF966L01986": {
-      "price": 468.3337,
-      "navDate": "16-Dec-2026",
+      "price": 466.0461,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811598
+      "timestamp": 1797908318027
     },
     "INF843K01KK1": {
-      "price": 47.768,
-      "navDate": "16-Dec-2026",
+      "price": 47.619,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811598
+      "timestamp": 1797908318027
     },
     "INF179K01UT0": {
-      "price": 2460.509,
-      "navDate": "16-Dec-2026",
+      "price": 2447.828,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811598
+      "timestamp": 1797908318027
     },
     "INF204K01XF9": {
-      "price": 339.7293,
-      "navDate": "16-Dec-2026",
+      "price": 338.0657,
+      "navDate": "21-Dec-2026",
       "currency": "INR",
       "source": "AMFI (Official 8:00 AM Update)",
-      "timestamp": 1797472811598
+      "timestamp": 1797908318027
     },
     "INDIAMART.NS": {
       "ticker": "INDIAMART.NS",
@@ -447,19 +447,19 @@
       "price": 77.6463,
       "currency": "INR",
       "source": "PFRDA / NPSNAV (Daily NAV)",
-      "timestamp": 1797852888508
+      "timestamp": 1797908318189
     },
     "SM007002": {
       "price": 46.6579,
       "currency": "INR",
       "source": "PFRDA / NPSNAV (Daily NAV)",
-      "timestamp": 1797852888628
+      "timestamp": 1797908318251
     },
     "SM007003": {
       "price": 38.9554,
       "currency": "INR",
       "source": "PFRDA / NPSNAV (Daily NAV)",
-      "timestamp": 1797852888760
+      "timestamp": 1797908318329
     }
   },
   "marketStatus": {
@@ -469,22 +469,26 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1797852888760,
-      "time": "3:26:05 AM"
+      "time": "8:28:34 AM"
     },
     "us": {
       "isOpen": false,
       "state": "CLOSED",
       "frozen": true,
-      "isPostClose1Hr": true,
+      "isPostClose1Hr": false,
       "lastEodCheck": 1797890166983,
-      "time": "4:56:05 PM"
+      "time": "9:58:34 PM"
     },
     "mutualFunds": {
       "updateSchedule": "Daily 8:00 AM IST",
-      "lastUpdate": null
+      "lastUpdate": {
+        "timestamp": 1797908318027,
+        "date": "22/12/2026",
+        "count": 8
+      }
     }
   },
-  "timestamp": 1797890166983,
+  "timestamp": 1797908318330,
   "tickerCount": 54,
   "googleFinanceVerifiedCount": 0
 }
