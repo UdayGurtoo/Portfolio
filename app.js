@@ -55,21 +55,21 @@ const DEFAULT_HOLDINGS = [
   { portfolio: "P2", name: "WAAREE RENEW-EQ2/-", symbol: "INE299N01021", type: "Equity", qty: 17, avgBuy: 1020, cmp: 616.8, date: "2025-09-08" },
 
   // Portfolio 3: US Equities (INDmoney Global 258461814) - Live Real-Time Market Baseline
-  { portfolio: "P3", name: "Amazon", symbol: "AMZN", type: "Equity", qty: 4.440345, avgBuy: 244.1, cmp: 272.26, date: "2026-11-23" },
-  { portfolio: "P3", name: "Broadcom", symbol: "AVGO", type: "Equity", qty: 0.774233, avgBuy: 412.1, cmp: 395.98, date: "2026-11-23" },
-  { portfolio: "P3", name: "Berkshire Hathaway B", symbol: "BRK.B", type: "Equity", qty: 1.066833, avgBuy: 514, cmp: 586.46, date: "2026-11-23" },
-  { portfolio: "P3", name: "Eaton", symbol: "ETN", type: "Equity", qty: 1.0804, avgBuy: 392.22, cmp: 333.83, date: "2026-11-23" },
-  { portfolio: "P3", name: "Alphabet Class C", symbol: "GOOG", type: "Equity", qty: 1.768879, avgBuy: 375.94, cmp: 285.42, date: "2026-11-23" },
-  { portfolio: "P3", name: "Intuitive Surgical", symbol: "ISRG", type: "Equity", qty: 1.204128, avgBuy: 372.99, cmp: 436.17, date: "2026-11-23" },
-  { portfolio: "P3", name: "Meta Platforms", symbol: "META", type: "Equity", qty: 0.743478, avgBuy: 603.49, cmp: 731.23, date: "2026-11-23" },
-  { portfolio: "P3", name: "Microsoft", symbol: "MSFT", type: "Equity", qty: 1.666765, avgBuy: 448.64, cmp: 459.1, date: "2026-11-23" },
-  { portfolio: "P3", name: "ServiceNow", symbol: "NOW", type: "Equity", qty: 1.574889, avgBuy: 101.3, cmp: 78.6, date: "2026-11-23" },
-  { portfolio: "P3", name: "Nvidia", symbol: "NVDA", type: "Equity", qty: 1.162532, avgBuy: 223, cmp: 139.03, date: "2026-11-23" },
-  { portfolio: "P3", name: "Oracle", symbol: "ORCL", type: "Equity", qty: 0.762062, avgBuy: 183.17, cmp: 118.31, date: "2026-11-23" },
-  { portfolio: "P3", name: "RH", symbol: "RH", type: "Equity", qty: 0.022675, avgBuy: 133.19, cmp: 55.76, date: "2026-11-23" },
-  { portfolio: "P3", name: "Shopify", symbol: "SHOP", type: "Equity", qty: 1.243265, avgBuy: 101.7, cmp: 178.12, date: "2026-11-23" },
-  { portfolio: "P3", name: "TSMC", symbol: "TSM", type: "Equity", qty: 0.452649, avgBuy: 396.49, cmp: 347.21, date: "2026-11-23" },
-  { portfolio: "P3", name: "Visa", symbol: "V", type: "Equity", qty: 1.880331, avgBuy: 361.09, cmp: 440.87, date: "2026-11-23" }
+  { portfolio: "P3", name: "Amazon", symbol: "AMZN", type: "Equity", qty: 4.440345, avgBuy: 244.1, cmp: 273.41, date: "2026-11-23" },
+  { portfolio: "P3", name: "Broadcom", symbol: "AVGO", type: "Equity", qty: 0.774233, avgBuy: 412.1, cmp: 399.58, date: "2026-11-23" },
+  { portfolio: "P3", name: "Berkshire Hathaway B", symbol: "BRK.B", type: "Equity", qty: 1.066833, avgBuy: 514, cmp: 587.27, date: "2026-11-23" },
+  { portfolio: "P3", name: "Eaton", symbol: "ETN", type: "Equity", qty: 1.0804, avgBuy: 392.22, cmp: 336.47, date: "2026-11-23" },
+  { portfolio: "P3", name: "Alphabet Class C", symbol: "GOOG", type: "Equity", qty: 1.768879, avgBuy: 375.94, cmp: 288.38, date: "2026-11-23" },
+  { portfolio: "P3", name: "Intuitive Surgical", symbol: "ISRG", type: "Equity", qty: 1.204128, avgBuy: 372.99, cmp: 437.74, date: "2026-11-23" },
+  { portfolio: "P3", name: "Meta Platforms", symbol: "META", type: "Equity", qty: 0.743478, avgBuy: 603.49, cmp: 735.92, date: "2026-11-23" },
+  { portfolio: "P3", name: "Microsoft", symbol: "MSFT", type: "Equity", qty: 1.666765, avgBuy: 448.64, cmp: 463.9, date: "2026-11-23" },
+  { portfolio: "P3", name: "ServiceNow", symbol: "NOW", type: "Equity", qty: 1.574889, avgBuy: 101.3, cmp: 79.95, date: "2026-11-23" },
+  { portfolio: "P3", name: "Nvidia", symbol: "NVDA", type: "Equity", qty: 1.162532, avgBuy: 223, cmp: 142.23, date: "2026-11-23" },
+  { portfolio: "P3", name: "Oracle", symbol: "ORCL", type: "Equity", qty: 0.762062, avgBuy: 183.17, cmp: 120.12, date: "2026-11-23" },
+  { portfolio: "P3", name: "RH", symbol: "RH", type: "Equity", qty: 0.022675, avgBuy: 133.19, cmp: 57.08, date: "2026-11-23" },
+  { portfolio: "P3", name: "Shopify", symbol: "SHOP", type: "Equity", qty: 1.243265, avgBuy: 101.7, cmp: 180.94, date: "2026-11-23" },
+  { portfolio: "P3", name: "TSMC", symbol: "TSM", type: "Equity", qty: 0.452649, avgBuy: 396.49, cmp: 349.82, date: "2026-11-23" },
+  { portfolio: "P3", name: "Visa", symbol: "V", type: "Equity", qty: 1.880331, avgBuy: 361.09, cmp: 446.95, date: "2026-11-23" }
 ];
 
 const REALIZED_TRADES = [
