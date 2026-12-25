@@ -43,7 +43,7 @@
       "changePct": 1.25,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791958
+      "timestamp": 1798190618348
     },
     "SHOP": {
       "ticker": "SHOP",
@@ -88,7 +88,7 @@
       "changePct": -0.59,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791997
+      "timestamp": 1798190618349
     },
     "BANKIETF.NS": {
       "ticker": "BANKIETF.NS",
@@ -97,7 +97,7 @@
       "changePct": 0.16,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791956
+      "timestamp": 1798190618362
     },
     "ITETF.NS": {
       "ticker": "ITETF.NS",
@@ -106,7 +106,7 @@
       "changePct": -2.24,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791987
+      "timestamp": 1798190618377
     },
     "CAMS.NS": {
       "ticker": "CAMS.NS",
@@ -115,7 +115,7 @@
       "changePct": -1.75,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792000
+      "timestamp": 1798190618354
     },
     "NIF100IETF.NS": {
       "ticker": "NIF100IETF.NS",
@@ -124,7 +124,7 @@
       "changePct": -0.41,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791970
+      "timestamp": 1798190618395
     },
     "AVGO": {
       "ticker": "AVGO",
@@ -160,7 +160,7 @@
       "changePct": -0.07,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791969
+      "timestamp": 1798190618396
     },
     "NVDA": {
       "ticker": "NVDA",
@@ -178,7 +178,7 @@
       "changePct": -2.04,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791954
+      "timestamp": 1798190618365
     },
     "INOXWIND.NS": {
       "ticker": "INOXWIND.NS",
@@ -187,7 +187,7 @@
       "changePct": 3.87,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792005
+      "timestamp": 1798190618364
     },
     "BAJFINANCE.NS": {
       "ticker": "BAJFINANCE.NS",
@@ -196,7 +196,7 @@
       "changePct": -1.1,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792014
+      "timestamp": 1798190618368
     },
     "VBL.NS": {
       "ticker": "VBL.NS",
@@ -205,7 +205,7 @@
       "changePct": -1.25,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792012
+      "timestamp": 1798190618396
     },
     "WAAREERTL.NS": {
       "ticker": "WAAREERTL.NS",
@@ -214,7 +214,7 @@
       "changePct": -2.73,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791985
+      "timestamp": 1798190618367
     },
     "ORCL": {
       "ticker": "ORCL",
@@ -250,7 +250,7 @@
       "changePct": -0.64,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792000
+      "timestamp": 1798190618394
     },
     "APOLLOHOSP.NS": {
       "ticker": "APOLLOHOSP.NS",
@@ -259,7 +259,7 @@
       "changePct": -0.28,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791960
+      "timestamp": 1798190618384
     },
     "SUZLON.NS": {
       "ticker": "SUZLON.NS",
@@ -268,7 +268,7 @@
       "changePct": -0.96,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791982
+      "timestamp": 1798190618355
     },
     "SETFNIF50.NS": {
       "ticker": "SETFNIF50.NS",
@@ -277,7 +277,7 @@
       "changePct": 0,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791984
+      "timestamp": 1798190618360
     },
     "PVRINOX.NS": {
       "ticker": "PVRINOX.NS",
@@ -286,7 +286,7 @@
       "changePct": -3.46,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791986
+      "timestamp": 1798190618356
     },
     "PERSISTENT.NS": {
       "ticker": "PERSISTENT.NS",
@@ -295,7 +295,7 @@
       "changePct": -3.13,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791985
+      "timestamp": 1798190618359
     },
     "KOTAKBANK.NS": {
       "ticker": "KOTAKBANK.NS",
@@ -304,7 +304,7 @@
       "changePct": -0.12,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791993
+      "timestamp": 1798190618388
     },
     "LODHA.NS": {
       "ticker": "LODHA.NS",
@@ -313,7 +313,7 @@
       "changePct": -4.89,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791986
+      "timestamp": 1798190618376
     },
     "NTPC.NS": {
       "ticker": "NTPC.NS",
@@ -322,7 +322,7 @@
       "changePct": -1,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792028
+      "timestamp": 1798190618386
     },
     "HDFCBANK.NS": {
       "ticker": "HDFCBANK.NS",
@@ -331,7 +331,7 @@
       "changePct": -0.6,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791990
+      "timestamp": 1798190618414
     },
     "INFY.NS": {
       "ticker": "INFY.NS",
@@ -340,7 +340,7 @@
       "changePct": -2.03,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792014
+      "timestamp": 1798190618369
     },
     "TCS.NS": {
       "ticker": "TCS.NS",
@@ -349,7 +349,7 @@
       "changePct": -1,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791959
+      "timestamp": 1798190618395
     },
     "ASIANPAINT.NS": {
       "ticker": "ASIANPAINT.NS",
@@ -358,7 +358,7 @@
       "changePct": -1.79,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792008
+      "timestamp": 1798190618390
     },
     "ADANIGREEN.NS": {
       "ticker": "ADANIGREEN.NS",
@@ -367,7 +367,7 @@
       "changePct": 1.68,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110792034
+      "timestamp": 1798190618347
     },
     "INF846K019W9": {
       "price": 10.4136,
@@ -432,7 +432,7 @@
       "changePct": 0.82,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791961
+      "timestamp": 1798190618378
     },
     "AXISBANK.NS": {
       "ticker": "AXISBANK.NS",
@@ -441,7 +441,7 @@
       "changePct": -0.56,
       "currency": "INR",
       "source": "Yahoo Finance (Primary)",
-      "timestamp": 1798110791996
+      "timestamp": 1798190618398
     },
     "SM007001": {
       "price": 76.7104,
@@ -464,12 +464,12 @@
   },
   "marketStatus": {
     "indian": {
-      "isOpen": false,
-      "state": "CLOSED",
-      "frozen": true,
+      "isOpen": true,
+      "state": "OPEN",
+      "frozen": false,
       "isPostClose1Hr": false,
       "lastEodCheck": 1798110795404,
-      "time": "7:34:52 AM"
+      "time": "2:53:38 PM"
     },
     "us": {
       "isOpen": false,
@@ -477,18 +477,14 @@
       "frozen": true,
       "isPostClose1Hr": false,
       "lastEodCheck": 1797890166983,
-      "time": "9:04:52 PM"
+      "time": "4:23:38 AM"
     },
     "mutualFunds": {
       "updateSchedule": "Daily 8:00 AM IST",
-      "lastUpdate": {
-        "timestamp": 1798164295738,
-        "date": "25/12/2026",
-        "count": 8
-      }
+      "lastUpdate": null
     }
   },
-  "timestamp": 1798164296017,
+  "timestamp": 1798190618414,
   "tickerCount": 54,
   "googleFinanceVerifiedCount": 0
 }
